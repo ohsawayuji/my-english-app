@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>自作・瞬間英作文アプリ</title>
+    <style>
+        /* 見た目を整えるCSS */
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; background-color: #f0f4f8; }
+        #card { background: white; width: 80%; max-width: 400px; margin: 0 auto; padding: 40px; border-radius: 15px; shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .japanese { font-size: 1.5rem; font-weight: bold; color: #333; margin-bottom: 20px; }
+        .english { font-size: 1.2rem; color: #e63946; min-height: 1.5em; margin-bottom: 30px; }
+        button { padding: 10px 20px; font-size: 1rem; cursor: pointer; border: none; border-radius: 5px; background: #457b9d; color: white; margin: 5px; }
+        button:hover { background: #1d3557; }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <div id="question" class="japanese">（ここに日本語が出ます）</div>
+        <div id="answer" class="english"></div>
+        
+        <button onclick="showAnswer()">答えを見る</button>
+        <button onclick="nextQuestion()">次の問題</button>
+    </div>
+
+    <script>
+        // 1. 問題のデータ（ここを書き換えれば好きな問題に変えられます）
+        const questions = [
+            { jp: "これは何ですか？", en: "What is this?" },
+            { jp: "私は学生です。", en: "I am a student." },
+            { jp: "彼女はテニスが好きです。", en: "She likes tennis." },
+            { jp: "昨日は雨でした。", en: "It was rainy yesterday." }
+        ];
+
+        let currentIndex = 0;
+
+        // 2. 日本語を表示する関数
+        function displayQuestion() {
+            document.getElementById("question").textContent = questions[currentIndex].jp;
+            document.getElementById("answer").textContent = ""; // 答えを隠す
+        }
+
+        // 3. 答えを表示する関数
+        function showAnswer() {
+            document.getElementById("answer").textContent = questions[currentIndex].en;
+        }
+
+        // 4. 次の問題へ進む関数
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex >= questions.length) {
+                currentIndex = 0; // 最後まで行ったら最初に戻る
+            }
+            displayQuestion();
+        }
+
+        // 最初に一問目を表示
+        displayQuestion();
+    </script>
+</body>
+</html>
